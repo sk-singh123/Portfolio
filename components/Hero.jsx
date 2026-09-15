@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FileDown, Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo, stats } from "../data/mock";
 
 export default function Hero() {
@@ -11,12 +11,12 @@ export default function Hero() {
         <div>
           <div className="mb-8 flex items-center gap-3">
             <span className="h-2.5 w-2.5 rounded-full bg-[#57e6b1] shadow-[0_0_18px_#57e6b1]" />
-            <span className="eyebrow">Machine learning · Data · Research</span>
+            <span className="eyebrow">Applied AI · Quantitative research · ML systems</span>
           </div>
 
           <h1 className="max-w-4xl text-[clamp(3.4rem,9vw,7.8rem)] font-semibold leading-[0.84] tracking-[-0.075em] text-white">
-            Building signal
-            <span className="accent-text block">from complexity.</span>
+            Research rigor.
+            <span className="accent-text block">Systems that ship.</span>
           </h1>
 
           <div className="mt-9 grid gap-8 border-l border-white/15 pl-6 md:grid-cols-[1fr_auto] md:items-end md:pl-8">
@@ -24,12 +24,21 @@ export default function Hero() {
               <p className="max-w-2xl text-lg leading-8 text-slate-300 md:text-xl">{personalInfo.summary}</p>
               <p className="mt-4 font-mono text-sm text-slate-500">{personalInfo.name} · {personalInfo.role}</p>
             </div>
-            <a
-              href="#projects"
-              className="inline-flex w-fit items-center gap-3 rounded-full bg-[#57e6b1] px-6 py-3.5 text-sm font-bold text-[#04110c] transition hover:-translate-y-0.5 hover:bg-[#7bf0c5]"
-            >
-              Explore my work <ArrowDownRight size={18} aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                className="inline-flex w-fit items-center gap-3 rounded-full bg-[#57e6b1] px-6 py-3.5 text-sm font-bold text-[#04110c] transition hover:-translate-y-0.5 hover:bg-[#7bf0c5]"
+              >
+                Explore my work <ArrowDownRight size={18} aria-hidden="true" />
+              </a>
+              <a
+                href={personalInfo.resume}
+                download="Shubham_Kumar_Singh_Resume.pdf"
+                className="inline-flex w-fit items-center gap-3 rounded-full border border-white/15 px-6 py-3.5 text-sm font-bold text-white transition hover:border-[#57e6b1]/60 hover:bg-[#57e6b1]/10"
+              >
+                Download resume <FileDown size={18} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <dl className="mt-14 grid grid-cols-3 gap-3 border-t border-white/10 pt-6">

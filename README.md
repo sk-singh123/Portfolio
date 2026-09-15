@@ -5,8 +5,10 @@ A recruiter-focused portfolio for Shubham Kumar Singh, a data scientist and mach
 ## Highlights
 
 - Responsive, accessible single-page experience
-- Outcome-led machine learning project case studies
-- Research experience and education timeline
+- Outcome-led agentic AI and NLP project case studies
+- Dedicated publication and research-interest section
+- Research internships and education timeline
+- Downloadable PDF resume
 - Direct email, LinkedIn, and GitHub contact actions
 - Search-friendly metadata
 - Optimized local images with `next/image`

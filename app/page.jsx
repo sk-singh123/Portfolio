@@ -7,6 +7,8 @@ import Education from "@/components/Education";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Research from "@/components/Research";
+import Achievements from "@/components/Achievements";
 
 export default function Home() {
   return (
@@ -15,9 +17,11 @@ export default function Home() {
       <Hero />
       <About />
       <Projects />
+      <Research />
       <Experience />
       <Skills />
       <Education />
+      <Achievements />
       <Contact />
       <Footer />
     </main>

@@ -25,12 +25,12 @@ export default function About() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <p className="eyebrow">01 · Approach</p>
-            <h2 className="section-title max-w-md">Research depth. Product discipline.</h2>
+            <h2 className="section-title max-w-md">Built for evidence—and the real world.</h2>
           </div>
 
           <div>
             <p className="max-w-3xl text-xl leading-9 text-slate-300 md:text-2xl md:leading-10">
-              I work at the intersection of machine learning, statistical research, and business thinking. My focus is not just training models—it is understanding the system around them and building work that holds up outside a notebook.
+              I work at the intersection of applied AI, statistical research, and business decision-making. My work spans peer-reviewed research, forecasting at ISRO, enterprise AI tooling, and quantitative finance systems.
             </p>
 
             <div className="mt-12 grid gap-4 md:grid-cols-3">

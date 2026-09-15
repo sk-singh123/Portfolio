@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Github, Menu, X } from "lucide-react";
+import { FileDown, Menu, X } from "lucide-react";
 import { personalInfo } from "../data/mock";
 
 const links = [
   ["about", "About"],
   ["projects", "Work"],
+  ["research", "Research"],
   ["experience", "Experience"],
   ["contact", "Contact"],
 ];
@@ -58,13 +59,12 @@ export default function Navbar() {
             </button>
           ))}
           <a
-            href={personalInfo.github}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={personalInfo.resume}
+            download="Shubham_Kumar_Singh_Resume.pdf"
             className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:border-[#57e6b1]/60 hover:bg-[#57e6b1]/10"
           >
-            <Github size={16} aria-hidden="true" />
-            GitHub
+            <FileDown size={16} aria-hidden="true" />
+            Resume
           </a>
         </div>
 

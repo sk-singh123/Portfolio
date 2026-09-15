@@ -8,7 +8,7 @@ export default function Projects() {
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">03 · Selected work</p>
+            <p className="eyebrow">02 · Selected work</p>
             <h2 className="section-title">Projects built around outcomes.</h2>
           </div>
           <a
@@ -45,6 +45,7 @@ export default function Projects() {
                     <h3 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white md:text-4xl">{project.title}</h3>
                     <p className="mt-2 text-base font-medium text-[#73b7ff]">{project.kicker}</p>
                     <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300">{project.description}</p>
+                    <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-500">{project.detail}</p>
 
                     <ul className="mt-7 grid gap-3 sm:grid-cols-3">
                       {project.highlights.map((highlight) => (

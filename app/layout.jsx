@@ -7,7 +7,7 @@ export const metadata = {
     template: "%s · Shubham Kumar Singh",
   },
   description:
-    "Portfolio of Shubham Kumar Singh—machine learning, data science, research, and production-focused AI projects.",
+    "Portfolio of Shubham Kumar Singh—applied AI researcher and ML engineer working across agentic systems, forecasting, NLP, quantitative finance, and MLOps.",
   keywords: [
     "Shubham Kumar Singh",
     "data scientist",
