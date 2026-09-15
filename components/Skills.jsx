@@ -1,69 +1,40 @@
-"use client";
+import { skillGroups } from "../data/mock";
 
-import React from "react";
-import {
-  Code,
-  Database,
-  Brain,
-  Cloud,
-  FileText,
-  BarChart,
-} from "lucide-react";
-import {
-  skills,
-  certifications,
-  achievements,
-  leadership,
-} from "../data/mock";
-
-const SkillCard = ({ icon: Icon, title, items }) => (
-  <div className="bg-[#151b3d] border border-[#00d4ff]/20 rounded-xl p-6 hover:border-[#00d4ff] hover:shadow-lg hover:shadow-[#00d4ff]/10 transition-all duration-300">
-    <div className="flex items-center gap-4 mb-4">
-      <div className="w-12 h-12 bg-gradient-to-br from-[#00d4ff]/20 to-[#667eea]/20 rounded-lg flex items-center justify-center text-[#00d4ff]">
-        <Icon size={26} />
-      </div>
-      <h3 className="text-xl font-semibold text-white">{title}</h3>
-    </div>
-    <ul className="space-y-2 text-slate-300 text-sm">
-      {items.map((item, index) => (
-        <li key={index} className="leading-relaxed">
-          • {item}
-        </li>
-      ))}
-    </ul>
-  </div>
-);
-
-const Skills = () => {
+export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="py-20 bg-[#0a0e27] border-t border-[#00d4ff]/10 px-6"
-    >
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="text-[#00d4ff] text-sm font-semibold tracking-wider uppercase mb-2">
-            Skills
+    <section id="skills" className="py-24 md:py-32">
+      <div className="section-shell">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow">02 · Toolkit</p>
+            <h2 className="section-title">From raw data to a working system.</h2>
+          </div>
+          <p className="max-w-md text-base leading-7 text-slate-400">
+            A practical stack for exploration, experimentation, evaluation, communication, and deployment.
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
-            What I Do
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#00d4ff] to-[#667eea] mx-auto mt-4"></div>
         </div>
 
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <SkillCard icon={Code} title="Programming & Tools" items={skills} />
-          <SkillCard icon={Brain} title="AI & Machine Learning" items={certifications} />
-          <SkillCard icon={Database} title="Data & Analytics" items={achievements} />
-          <SkillCard icon={Cloud} title="Cloud & DevOps" items={leadership} />
-          <SkillCard icon={FileText} title="Documentation & Reports" items={["Technical Writing", "Research Papers", "Project Reports"]} />
-          <SkillCard icon={BarChart} title="Business & Finance" items={["Quantitative Analysis", "Data-Driven Decisions", "Market Research"]} />
+        <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2">
+          {skillGroups.map((group, index) => (
+            <article key={group.title} className="bg-[#0a0f19] p-7 transition hover:bg-[#101827] md:p-9">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#57e6b1]">{group.eyebrow}</p>
+                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white">{group.title}</h3>
+                </div>
+                <span className="font-mono text-sm text-slate-600">0{index + 1}</span>
+              </div>
+              <ul className="mt-8 flex flex-wrap gap-2.5" aria-label={`${group.title} skills`}>
+                {group.items.map((item) => (
+                  <li key={item} className="rounded-full border border-white/10 bg-white/[0.035] px-3.5 py-2 text-sm text-slate-300">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Skills;
+}

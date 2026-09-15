@@ -1,87 +1,43 @@
-"use client";
-
-import React from "react";
-import { Briefcase, Calendar, MapPin, Award } from "lucide-react";
+import { CheckCircle2, MapPin } from "lucide-react";
 import { experience } from "../data/mock";
 
-const ExperienceCard = ({ item }) => (
-  <div className="bg-[#151b3d] border border-[#00d4ff]/20 rounded-xl p-6 hover:border-[#00d4ff] hover:shadow-lg hover:shadow-[#00d4ff]/10 transition-all duration-300">
-    <div className="flex items-start gap-4">
-      {/* Icon */}
-      <div className="w-14 h-14 bg-gradient-to-br from-[#00d4ff]/20 to-[#667eea]/20 rounded-lg flex items-center justify-center text-[#00d4ff]">
-        <Briefcase size={26} />
-      </div>
-
-      {/* Content */}
-      <div className="flex-1">
-        <h3 className="text-xl font-semibold text-white">
-          {item.role}
-        </h3>
-        <p className="text-[#00d4ff] font-medium">
-          {item.company}
-        </p>
-
-        <div className="flex items-center gap-3 text-slate-400 text-sm mt-3">
-          <Calendar size={16} />
-          <span>
-            {item.startYear} – {item.endYear}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3 text-slate-400 text-sm mt-2">
-          <MapPin size={16} />
-          <span>{item.location}</span>
-        </div>
-
-        {item.description && (
-          <p className="text-slate-300 text-sm leading-relaxed mt-4">
-            {item.description}
-          </p>
-        )}
-
-        {/* Achievements if included */}
-        {item.achievements && item.achievements.length > 0 && (
-          <div className="mt-4 space-y-2">
-            {item.achievements.map((achievement, i) => (
-              <div key={i} className="flex items-start gap-2 text-slate-300 text-sm">
-                <Award size={16} className="text-[#00d4ff] mt-1" />
-                <span>{achievement}</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  </div>
-);
-
-const Experience = () => {
+export default function Experience() {
   return (
-    <section
-      id="experience"
-      className="py-20 bg-[#0a0e27] border-t border-[#00d4ff]/10 px-6"
-    >
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="text-[#00d4ff] text-sm font-semibold tracking-wider uppercase mb-2">
-            Experience
+    <section id="experience" className="py-24 md:py-32">
+      <div className="section-shell grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+        <div>
+          <p className="eyebrow">04 · Experience</p>
+          <h2 className="section-title max-w-md">Applied research, measured carefully.</h2>
+          <p className="mt-6 max-w-md text-base leading-7 text-slate-400">
+            Work spanning remote statistical analysis and geospatial forecasting at India&apos;s national space programme.
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
-            Work Experience
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#00d4ff] to-[#667eea] mx-auto mt-4"></div>
         </div>
 
-        {/* Experience Cards */}
-        <div className="grid md:grid-cols-2 gap-10">
+        <div className="relative border-l border-white/15 pl-7 md:pl-10">
           {experience.map((item, index) => (
-            <ExperienceCard key={index} item={item} />
+            <article key={item.company} className={`${index ? "border-t border-white/10 pt-10" : ""} pb-10 last:pb-0`}>
+              <span className="absolute -left-1.5 mt-2 h-3 w-3 rounded-full border-2 border-[#070b12] bg-[#57e6b1] shadow-[0_0_0_4px_rgba(87,230,177,0.12)]" />
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#57e6b1]">{item.period}</p>
+                  <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white">{item.role}</h3>
+                  <p className="mt-1 text-base text-[#73b7ff]">{item.company}</p>
+                </div>
+                <p className="flex items-center gap-2 text-sm text-slate-500"><MapPin size={14} aria-hidden="true" />{item.location}</p>
+              </div>
+              <p className="mt-6 max-w-3xl text-base leading-7 text-slate-300">{item.description}</p>
+              <ul className="mt-6 grid gap-3 md:grid-cols-2">
+                {item.achievements.map((achievement) => (
+                  <li key={achievement} className="flex items-start gap-2.5 text-sm leading-6 text-slate-400">
+                    <CheckCircle2 className="mt-1 shrink-0 text-[#57e6b1]" size={15} aria-hidden="true" />
+                    {achievement}
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Experience;
+}

@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shubham Kumar Singh — Portfolio
 
-## Getting Started
+A recruiter-focused portfolio for Shubham Kumar Singh, a data scientist and machine learning engineer working across applied research, analytics, MLOps, and deployment.
 
-First, run the development server:
+## Highlights
+
+- Responsive, accessible single-page experience
+- Outcome-led machine learning project case studies
+- Research experience and education timeline
+- Direct email, LinkedIn, and GitHub contact actions
+- Search-friendly metadata
+- Optimized local images with `next/image`
+
+## Stack
+
+- Next.js 16
+- React 19
+- Tailwind CSS 3
+- Lucide icons
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Validate
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Edit content
 
-To learn more about Next.js, take a look at the following resources:
+Portfolio text, links, projects, skills, education, and experience are centralized in `data/mock.js`. Shared visual styles and design tokens live in `app/globals.css`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Replace or add portfolio media in `public/`, then reference it from the corresponding project object in `data/mock.js`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy to Vercel
 
-## Deploy on Vercel
+Connect this repository to a Vercel project. Every push to a non-production branch creates a preview; merging into the production branch (normally `main`) publishes the update.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before publishing, replace any profile-level GitHub link with a project-specific repository URL where available.

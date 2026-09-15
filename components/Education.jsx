@@ -1,69 +1,33 @@
-"use client";
-
-import React from "react";
-import { GraduationCap, Calendar, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { education } from "../data/mock";
 
-const EducationCard = ({ item }) => (
-  <div className="bg-[#151b3d] border border-[#00d4ff]/20 rounded-xl p-6 hover:border-[#00d4ff] hover:shadow-lg hover:shadow-[#00d4ff]/10 transition-all duration-300">
-    <div className="flex items-start gap-4">
-      {/* Icon */}
-      <div className="w-14 h-14 bg-gradient-to-br from-[#00d4ff]/20 to-[#667eea]/20 rounded-lg flex items-center justify-center text-[#00d4ff]">
-        <GraduationCap size={26} />
-      </div>
-
-      {/* Content */}
-      <div>
-        <h3 className="text-xl font-semibold text-white">{item.degree}</h3>
-        <p className="text-[#00d4ff] font-medium">{item.institution}</p>
-
-        <div className="flex items-center gap-3 text-slate-400 text-sm mt-3">
-          <Calendar size={16} />
-          <span>
-            {item.startYear} – {item.endYear}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3 text-slate-400 text-sm mt-2">
-          <MapPin size={16} />
-          <span>{item.location}</span>
-        </div>
-
-        {item.description && (
-          <p className="text-slate-300 text-sm leading-relaxed mt-4">{item.description}</p>
-        )}
-      </div>
-    </div>
-  </div>
-);
-
-const Education = () => {
+export default function Education() {
   return (
-    <section
-      id="education"
-      className="py-20 bg-[#0a0e27] border-t border-[#00d4ff]/10 px-6"
-    >
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="text-[#00d4ff] text-sm font-semibold tracking-wider uppercase mb-2">
-            Education
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
-            Academic Journey
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#00d4ff] to-[#667eea] mx-auto mt-4"></div>
+    <section id="education" className="border-y border-white/10 py-24 md:py-32">
+      <div className="section-shell">
+        <p className="eyebrow">05 · Education</p>
+        <div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <h2 className="section-title max-w-2xl">Technical depth meets business context.</h2>
+          <ArrowUpRight className="hidden text-[#57e6b1] md:block" size={46} aria-hidden="true" />
         </div>
 
-        {/* Education Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-10">
+        <div className="mt-14 grid gap-4 lg:grid-cols-3">
           {education.map((item, index) => (
-            <EducationCard key={index} item={item} />
+            <article key={item.institution} className="glass-card flex min-h-72 flex-col rounded-2xl p-7">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs text-[#57e6b1]">{item.startYear}—{item.endYear}</span>
+                <span className="font-mono text-xs text-slate-600">0{index + 1}</span>
+              </div>
+              <div className="mt-auto pt-12">
+                <h3 className="text-2xl font-semibold tracking-tight text-white">{item.degree}</h3>
+                <p className="mt-2 font-medium text-[#73b7ff]">{item.institution}</p>
+                <p className="mt-5 text-sm leading-6 text-slate-400">{item.description}</p>
+                <p className="mt-5 flex items-center gap-2 text-xs text-slate-500"><MapPin size={13} aria-hidden="true" />{item.location}</p>
+              </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Education;
+}

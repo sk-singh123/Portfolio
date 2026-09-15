@@ -1,116 +1,80 @@
 export const personalInfo = {
   name: "Shubham Kumar Singh",
+  shortName: "Shubham",
+  role: "Data Scientist & ML Engineer",
   email: "shubhamsingh123kolkata@gmail.com",
   github: "https://github.com/sk-singh123",
   linkedin: "https://www.linkedin.com/in/shubham-kumar-singh-45b3411b4",
-  location: "India"
+  location: "India",
+  summary:
+    "I build production-minded machine learning systems—from data exploration and model development to MLOps and deployment.",
 };
 
 export const stats = [
+  { label: "Projects built", value: "10+" },
+  { label: "Model R²", value: "0.88" },
+  { label: "Research days", value: "1,492" },
+];
+
+export const skillGroups = [
   {
-    label: "Projects",
-    value: "10+",
+    title: "Machine learning",
+    eyebrow: "Build",
+    items: ["Scikit-learn", "TensorFlow", "PyTorch", "XGBoost", "NLP", "Computer Vision"],
   },
   {
-    label: "Certifications",
-    value: "5+",
+    title: "Data & analysis",
+    eyebrow: "Understand",
+    items: ["Python", "SQL", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+  },
+  {
+    title: "Production & MLOps",
+    eyebrow: "Ship",
+    items: ["AWS", "MLflow", "DVC", "Flask", "CI/CD", "Streamlit"],
+  },
+  {
+    title: "Research & business",
+    eyebrow: "Communicate",
+    items: ["Statistical modeling", "Quantitative analysis", "Technical writing", "Presentations"],
   },
 ];
 
-// Skills Section
-export const skills = [
-  "Python",
-  "C++",
-  "SQL",
-  "TensorFlow",
-  "PyTorch",
-  "Scikit-Learn",
-  "Pandas",
-  "NumPy",
-  "Matplotlib",
-  "Seaborn",
-];
-
-export const certifications = [
-  "Machine Learning",
-  "Deep Learning",
-  "Neural Networks",
-  "Data Visualization",
-  "Computer Vision",
-];
-
-export const achievements = [
-  "AI/ML Hackathon Participation",
-  "Top Performance in ML Coursework",
-  "Developed End-to-End ML Pipelines",
-  "Multiple Deployed Projects",
-];
-
-export const leadership = [
-  "Team Collaboration",
-  "Technical Presentation",
-  "Project Leadership",
-  "Research Contributions",
-];
-
-// Projects Section
 export const projects = [
   {
-    title: "Influencer Insights: AI-Powered YouTube Comment Analysis",
+    title: "Influencer Insights",
+    kicker: "AI-powered YouTube comment intelligence",
     description:
-      "An end-to-end ML-powered Chrome extension that analyzes YouTube comments with sentiment analysis, topic extraction, spam detection, and word-cloud insights. Includes full MLOps setup with DVC, MLflow, CI/CD pipelines, and AWS deployment.",
+      "An end-to-end Chrome extension that turns noisy comment sections into sentiment, topic, spam, and word-cloud insights.",
     category: "NLP + MLOps",
-    techStack: [
-      "Python",
-      "Flask",
-      "AWS EC2",
-      "MLflow",
-      "DVC",
-      "Chrome Extension",
-      "NLP",
-    ],
-    demo: "https://example.com",
+    techStack: ["Python", "Flask", "AWS EC2", "MLflow", "DVC", "NLP"],
+    highlights: ["End-to-end ML workflow", "Automated CI/CD", "Cloud deployment"],
     github: "https://github.com/sk-singh123",
     image: "/project1.png",
   },
-
   {
-    title: "Marks Prediction — Regression & Classification",
+    title: "Student Score Prediction",
+    kicker: "Regression and classification pipeline",
     description:
-      "Deployed ML models on AWS to predict students’ mathematics scores using 1,000 observations and 7 key academic attributes. Built classification & regression pipelines achieving R² score of 0.8803.",
+      "A deployed ML workflow trained on 1,000 observations and seven academic attributes to estimate mathematics performance.",
     category: "Machine Learning",
-    techStack: [
-      "Python",
-      "Scikit-Learn",
-      "XGBoost",
-      "Pandas",
-      "AWS Deployment",
-    ],
-    demo: "https://example.com",
+    techStack: ["Python", "Scikit-learn", "XGBoost", "Pandas", "AWS"],
+    highlights: ["R² score of 0.8803", "Reusable training pipeline", "Production deployment"],
     github: "https://github.com/sk-singh123/ML_project",
     image: "/project2.png",
   },
-
   {
-    title: "Indian Startup Funding Analysis — EDA Dashboard",
+    title: "Startup Funding Explorer",
+    kicker: "Interactive Indian funding analysis",
     description:
-      "Performed deep analysis on Indian startup funding trends using Pandas, Seaborn, and Matplotlib. Built an interactive Streamlit dashboard to visualize patterns in investor behaviour and sector funding.",
+      "An exploratory dashboard for understanding sector, investor, and funding patterns in the Indian startup ecosystem.",
     category: "Data Analytics",
-    techStack: [
-      "Python",
-      "Numpy",
-      "Pandas",
-      "Matplotlib",
-      "Seaborn",
-      "Streamlit",
-    ],
-    demo: "https://example.com",
+    techStack: ["Python", "Pandas", "Matplotlib", "Seaborn", "Streamlit"],
+    highlights: ["Interactive exploration", "Investor trend analysis", "Clear visual storytelling"],
     github: "https://github.com/sk-singh123/Startup-App",
     image: "/project3.png",
   },
 ];
 
-// Education Section
 export const education = [
   {
     institution: "IIT Ropar",
@@ -118,8 +82,7 @@ export const education = [
     location: "Punjab, India",
     startYear: "2025",
     endYear: "2026",
-    description:
-      "Focused on machine learning, deep learning, statistics, and large-scale data processing.",
+    description: "Machine learning, deep learning, statistics, and large-scale data processing.",
   },
   {
     institution: "IIM Amritsar",
@@ -127,8 +90,7 @@ export const education = [
     location: "Punjab, India",
     startYear: "2026",
     endYear: "2027",
-    description:
-      "Learned business analytics, decision science, finance, and quantitative modeling.",
+    description: "Business analytics, decision science, finance, and quantitative modeling.",
   },
   {
     institution: "IIT (ISM) Dhanbad",
@@ -136,40 +98,34 @@ export const education = [
     location: "Dhanbad, India",
     startYear: "2024",
     endYear: "2025",
-    description:
-      "Studied advanced mathematics, numerical computing, optimization, algorithms, and data-driven modeling before transferring to IIT Ropar.",
+    description: "Advanced mathematics, numerical computing, optimization, and algorithms.",
   },
 ];
 
-
-// Experience Section
 export const experience = [
   {
-    company: "ISRO – Space Applications Centre (SAC)",
-    role: "Research Intern (Guide: Dr. Jai Kumar)",
+    company: "ISRO · Space Applications Centre",
+    role: "Research Intern",
     location: "Ahmedabad, India",
-    startYear: "2025",
-    endYear: "2025",
+    period: "2025",
     description:
-      "Worked on Spatiotemporal Forecasting using CLSTM Encoder-Decoder on geospatial time-series data containing 1492 days (2016–2020) of Chlorophyll (CHL) measurement over a 48×48 grid.",
+      "Developed a ConvLSTM encoder-decoder for spatiotemporal forecasting across 1,492 days of chlorophyll observations on a 48×48 geospatial grid.",
     achievements: [
-      "Implemented sequence-to-sequence learning with zero-initialized decoder inputs",
-      "Predicted 15 future frames with R² = 0.8185 (Day-1) and average R² = 0.5157",
-      "Evaluated performance using R², MSE and visualized spatiotemporal consistency of predictions",
+      "Forecast 15 future frames from historical sequences",
+      "Reached Day-1 R² of 0.8185",
+      "Evaluated temporal consistency with R² and MSE",
     ],
   },
-
   {
-    company: "Statistical Internship (Remote)",
-    role: "Statistical Research Intern",
+    company: "Statistical Research · Remote",
+    role: "Research Intern",
     location: "Remote",
-    startYear: "2025",
-    endYear: "2025",
+    period: "2025",
     description:
-      "Built and evaluated identical PLS-SEM models on datasets of 28k and 2.8k observations to analyze the impact of sample size on inference and reliability.",
+      "Compared identical PLS-SEM models across datasets of 28,000 and 2,800 observations to study how sample size changes inference and reliability.",
     achievements: [
-      "Analyzed bootstrapped confidence intervals, effect sizes, and predictive metrics",
-      "Worked with mixed-scale data (Likert, binary, categorical)",
+      "Analyzed bootstrapped confidence intervals and effect sizes",
+      "Worked with Likert, binary, and categorical variables",
     ],
   },
 ];

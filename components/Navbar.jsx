@@ -1,119 +1,101 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Github, Menu, X } from "lucide-react";
 import { personalInfo } from "../data/mock";
 
-const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
+const links = [
+  ["about", "About"],
+  ["projects", "Work"],
+  ["experience", "Experience"],
+  ["contact", "Contact"],
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) element.scrollIntoView({ behavior: "smooth" });
-    setMenuOpen(false);
+  const goTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    setOpen(false);
   };
 
   return (
-    <nav
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-[#0a0e27]/90 backdrop-blur-xl border-b border-[#00d4ff]/10" : "bg-transparent"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all ${
+        scrolled ? "border-b border-white/10 bg-[#070b12]/85 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo */}
-        <h1
-          className="text-2xl font-bold text-white cursor-pointer"
-          onClick={() => scrollToSection("home")}
+      <nav className="section-shell flex h-20 items-center justify-between" aria-label="Primary navigation">
+        <button
+          type="button"
+          onClick={() => goTo("home")}
+          className="group flex items-center gap-3 text-left"
+          aria-label="Go to the top of the page"
         >
-          Shubham<span className="text-[#00d4ff]">.</span>
-        </h1>
+          <span className="grid h-10 w-10 place-items-center rounded-full border border-[#57e6b1]/40 bg-[#57e6b1]/10 font-mono text-sm font-bold text-[#57e6b1]">
+            SK
+          </span>
+          <span className="hidden text-sm font-semibold text-white sm:block">{personalInfo.shortName}</span>
+        </button>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-8 text-slate-300 font-medium">
-          {[
-            ["about", "About"],
-            ["skills", "Skills"],
-            ["projects", "Projects"],
-            ["education", "Education"],
-            ["experience", "Experience"],
-            ["contact", "Contact"],
-          ].map(([id, label]) => (
+        <div className="hidden items-center gap-7 md:flex">
+          {links.map(([id, label]) => (
             <button
+              type="button"
               key={id}
-              onClick={() => scrollToSection(id)}
-              className="hover:text-[#00d4ff] transition-colors"
+              onClick={() => goTo(id)}
+              className="text-sm font-medium text-slate-300 transition hover:text-white"
             >
               {label}
             </button>
           ))}
-
-          {/* Social Icons */}
-          <div className="flex items-center gap-4 ml-6 text-[#00d4ff]">
-            <a href={personalInfo.github} target="_blank" rel="noreferrer">
-              <Github className="w-5 h-5 hover:text-white transition" />
-            </a>
-            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin className="w-5 h-5 hover:text-white transition" />
-            </a>
-            <a href={`mailto:${personalInfo.email}`} target="_blank" rel="noreferrer">
-              <Mail className="w-5 h-5 hover:text-white transition" />
-            </a>
-          </div>
+          <a
+            href={personalInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white transition hover:border-[#57e6b1]/60 hover:bg-[#57e6b1]/10"
+          >
+            <Github size={16} aria-hidden="true" />
+            GitHub
+          </a>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-slate-300"
-          onClick={() => setMenuOpen(!menuOpen)}
+          type="button"
+          className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white md:hidden"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close navigation" : "Open navigation"}
         >
-          {menuOpen ? <X size={28} /> : <Menu size={28} />}
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Dropdown */}
-      {menuOpen && (
-        <div className="md:hidden bg-[#0a0e27]/95 border-t border-[#00d4ff]/10 py-4 px-6 space-y-4">
-          {[
-            ["about", "About"],
-            ["skills", "Skills"],
-            ["projects", "Projects"],
-            ["education", "Education"],
-            ["experience", "Experience"],
-            ["contact", "Contact"],
-          ].map(([id, label]) => (
-            <button
-              key={id}
-              onClick={() => scrollToSection(id)}
-              className="block w-full text-left text-slate-300 text-lg py-2 hover:text-[#00d4ff] transition"
-            >
-              {label}
-            </button>
-          ))}
-
-          <div className="flex items-center gap-6 pt-4 text-[#00d4ff]">
-            <a href={personalInfo.github} target="_blank" rel="noreferrer">
-              <Github className="w-6 h-6 hover:text-white transition" />
-            </a>
-            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin className="w-6 h-6 hover:text-white transition" />
-            </a>
-            <a href={`mailto:${personalInfo.email}`} target="_blank" rel="noreferrer">
-              <Mail className="w-6 h-6 hover:text-white transition" />
-            </a>
+      {open && (
+        <div id="mobile-menu" className="border-t border-white/10 bg-[#070b12]/95 px-4 py-5 backdrop-blur-xl md:hidden">
+          <div className="section-shell flex flex-col gap-2">
+            {links.map(([id, label]) => (
+              <button
+                type="button"
+                key={id}
+                onClick={() => goTo(id)}
+                className="rounded-xl px-4 py-3 text-left text-base font-medium text-slate-200 hover:bg-white/5"
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}
