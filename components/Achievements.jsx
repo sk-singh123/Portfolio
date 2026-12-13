@@ -7,7 +7,7 @@ export default function Achievements() {
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">07 · Beyond the lab</p>
+            <p className="eyebrow">08 · Beyond the lab</p>
             <h2 className="section-title">Leadership, competition, and continued learning.</h2>
           </div>
           <Award className="hidden text-[#57e6b1] md:block" size={44} aria-hidden="true" />

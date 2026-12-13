@@ -7,6 +7,7 @@ import { personalInfo } from "../data/mock";
 const links = [
   ["about", "About"],
   ["projects", "Work"],
+  ["videos", "Videos"],
   ["research", "Research"],
   ["experience", "Experience"],
   ["contact", "Contact"],

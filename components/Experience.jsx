@@ -6,7 +6,7 @@ export default function Experience() {
     <section id="experience" className="py-24 md:py-32">
       <div className="section-shell grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
         <div>
-          <p className="eyebrow">04 · Experience</p>
+          <p className="eyebrow">05 · Experience</p>
           <h2 className="section-title max-w-md">Applied research, measured carefully.</h2>
           <p className="mt-6 max-w-md text-base leading-7 text-slate-400">
             Work spanning remote statistical analysis and geospatial forecasting at India&apos;s national space programme.

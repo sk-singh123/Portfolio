@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, FileDown, Github, Linkedin, Mail, Youtube } from "lucide-react";
 import { personalInfo } from "../data/mock";
 
 export default function Contact() {
@@ -7,7 +7,7 @@ export default function Contact() {
       <div className="section-shell">
         <div className="glass-card relative overflow-hidden rounded-[2rem] p-7 md:p-14 lg:p-20">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#57e6b1]/10 blur-3xl" aria-hidden="true" />
-          <p className="eyebrow">08 · Contact</p>
+          <p className="eyebrow">09 · Contact</p>
           <div className="relative mt-6 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <h2 className="max-w-4xl text-[clamp(2.8rem,7vw,6.4rem)] font-semibold leading-[0.92] tracking-[-0.065em] text-white">
@@ -32,6 +32,7 @@ export default function Contact() {
               [`mailto:${personalInfo.email}`, "Email", Mail],
               [personalInfo.linkedin, "LinkedIn", Linkedin],
               [personalInfo.github, "GitHub", Github],
+              [personalInfo.youtube, "YouTube", Youtube],
               [personalInfo.resume, "Resume", FileDown],
             ].map(([href, label, Icon]) => (
               <a

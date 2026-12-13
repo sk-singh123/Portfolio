@@ -9,6 +9,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Research from "@/components/Research";
 import Achievements from "@/components/Achievements";
+import Videos from "@/components/Videos";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <Hero />
       <About />
       <Projects />
+      <Videos />
       <Research />
       <Experience />
       <Skills />

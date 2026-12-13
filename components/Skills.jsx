@@ -6,7 +6,7 @@ export default function Skills() {
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">05 · Toolkit</p>
+            <p className="eyebrow">06 · Toolkit</p>
             <h2 className="section-title">From raw data to a working system.</h2>
           </div>
           <p className="max-w-md text-base leading-7 text-slate-400">

@@ -6,7 +6,7 @@ export default function Research() {
     <section id="research" className="py-24 md:py-32">
       <div className="section-shell grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
         <div>
-          <p className="eyebrow">03 · Research</p>
+          <p className="eyebrow">04 · Research</p>
           <h2 className="section-title max-w-md">Questions first. Methods made explicit.</h2>
           <p className="mt-6 max-w-md text-base leading-7 text-slate-400">
             Research interests include trustworthy AI, multimodal learning, spatiotemporal forecasting, statistical validation, and applied language systems.

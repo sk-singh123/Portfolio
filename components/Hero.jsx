@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight, FileDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FileDown, Github, Linkedin, Mail, Youtube } from "lucide-react";
 import { personalInfo, stats } from "../data/mock";
 
 export default function Hero() {
@@ -68,10 +68,11 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 p-2 pt-4">
+            <div className="grid grid-cols-2 gap-2 p-2 pt-4 sm:grid-cols-4">
               {[
                 [personalInfo.github, "GitHub", Github],
                 [personalInfo.linkedin, "LinkedIn", Linkedin],
+                [personalInfo.youtube, "YouTube", Youtube],
                 [`mailto:${personalInfo.email}`, "Email", Mail],
               ].map(([href, label, Icon]) => (
                 <a
@@ -79,7 +80,7 @@ export default function Hero() {
                   href={href}
                   target={label === "Email" ? undefined : "_blank"}
                   rel={label === "Email" ? undefined : "noopener noreferrer"}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/10 px-2 py-3 text-xs font-semibold text-slate-300 transition hover:border-[#57e6b1]/50 hover:text-white"
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-white/10 px-2 py-3 text-xs font-semibold text-slate-300 transition hover:border-[#57e6b1]/50 hover:text-white"
                 >
                   <Icon size={15} aria-hidden="true" /> {label}
                 </a>

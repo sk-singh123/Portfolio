@@ -5,7 +5,7 @@ export default function Education() {
   return (
     <section id="education" className="border-y border-white/10 py-24 md:py-32">
       <div className="section-shell">
-        <p className="eyebrow">06 · Education</p>
+        <p className="eyebrow">07 · Education</p>
         <div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 className="section-title max-w-2xl">Technical depth meets business context.</h2>
           <ArrowUpRight className="hidden text-[#57e6b1] md:block" size={46} aria-hidden="true" />
