@@ -248,7 +248,7 @@ export const experience = [
     description:
       "Built an MCP-based enterprise AI assistant for natural-language interaction with TallyPrime across finance and operations workflows.",
     achievements: [
-      "Supported 15+ enterprise tools across 20+ core modules",
+      "Built 24 MCP tools covering 20+ core TallyPrime modules",
       "Built intent parsing, query planning, XML generation, and response pipelines",
       "Added RBAC, audit logs, multi-company support, and automated Excel/PDF reports",
     ],

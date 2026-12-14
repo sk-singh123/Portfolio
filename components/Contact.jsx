@@ -6,13 +6,11 @@ export default function Contact() {
     <section id="contact" className="py-24 md:py-36">
       <div className="section-shell">
         <div className="glass-card relative overflow-hidden rounded-[2rem] p-7 md:p-14 lg:p-20">
-          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#57e6b1]/10 blur-3xl" aria-hidden="true" />
-          <p className="eyebrow">09 · Contact</p>
+          <p className="eyebrow">Contact</p>
           <div className="relative mt-6 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <h2 className="max-w-4xl text-[clamp(2.8rem,7vw,6.4rem)] font-semibold leading-[0.92] tracking-[-0.065em] text-white">
-                Have a hard problem?
-                <span className="accent-text block">Let&apos;s make it tractable.</span>
+              <h2 className="font-display max-w-4xl text-[clamp(2.6rem,6vw,5.2rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-white">
+                Have a hard problem? Let&apos;s make it tractable.
               </h2>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-400">
                 Reach out to discuss machine learning, data science, research, or a role where careful technical work matters.
@@ -21,7 +19,7 @@ export default function Contact() {
 
             <a
               href={`mailto:${personalInfo.email}?subject=Hello%20Shubham`}
-              className="inline-flex w-fit items-center gap-3 rounded-full bg-[#57e6b1] px-6 py-4 text-sm font-bold text-[#04110c] transition hover:-translate-y-0.5 hover:bg-[#7bf0c5]"
+              className="inline-flex w-fit items-center gap-3 rounded-full bg-[#8EA0FF] px-6 py-4 text-sm font-bold text-[#0E1430] transition hover:-translate-y-0.5 hover:bg-[#A8B6FF]"
             >
               Start a conversation <ArrowUpRight size={18} aria-hidden="true" />
             </a>

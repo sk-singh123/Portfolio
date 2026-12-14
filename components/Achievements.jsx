@@ -7,16 +7,15 @@ export default function Achievements() {
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">08 · Beyond the lab</p>
-            <h2 className="section-title">Leadership, competition, and continued learning.</h2>
+            <p className="eyebrow">Beyond the lab</p>
+            <h2 className="font-display section-title">Leadership, competition, and continued learning.</h2>
           </div>
-          <Award className="hidden text-[#57e6b1] md:block" size={44} aria-hidden="true" />
         </div>
 
         <div className="mt-14 grid gap-4 lg:grid-cols-3">
           {achievements.map((item) => (
             <article key={item.title} className="glass-card rounded-2xl p-7">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#57e6b1]">{item.label}</p>
+              <p className="text-sm font-medium text-[#8EA0FF]">{item.label}</p>
               <h3 className="mt-5 text-xl font-semibold leading-7 text-white">{item.title}</h3>
               <p className="mt-4 text-sm leading-6 text-slate-400">{item.description}</p>
             </article>
@@ -28,7 +27,7 @@ export default function Achievements() {
           <ul className="mt-5 flex flex-wrap gap-3">
             {certifications.map((certificate) => (
               <li key={certificate} className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-slate-300">
-                <BadgeCheck size={15} className="text-[#57e6b1]" aria-hidden="true" /> {certificate}
+                <BadgeCheck size={15} className="text-[#8EA0FF]" aria-hidden="true" /> {certificate}
               </li>
             ))}
           </ul>

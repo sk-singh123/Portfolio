@@ -6,8 +6,8 @@ export default function Skills() {
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">06 · Toolkit</p>
-            <h2 className="section-title">From raw data to a working system.</h2>
+            <p className="eyebrow">Toolkit</p>
+            <h2 className="font-display section-title">From raw data to a working system.</h2>
           </div>
           <p className="max-w-md text-base leading-7 text-slate-400">
             A practical stack for exploration, experimentation, evaluation, communication, and deployment.
@@ -15,14 +15,13 @@ export default function Skills() {
         </div>
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-2">
-          {skillGroups.map((group, index) => (
-            <article key={group.title} className="bg-[#0a0f19] p-7 transition hover:bg-[#101827] md:p-9">
+          {skillGroups.map((group) => (
+            <article key={group.title} className="bg-[#121938] p-7 transition hover:bg-[#151C3F] md:p-9">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#57e6b1]">{group.eyebrow}</p>
+                  <p className="text-sm font-medium text-[#8EA0FF]">{group.eyebrow}</p>
                   <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white">{group.title}</h3>
                 </div>
-                <span className="font-mono text-sm text-slate-600">0{index + 1}</span>
               </div>
               <ul className="mt-8 flex flex-wrap gap-2.5" aria-label={`${group.title} skills`}>
                 {group.items.map((item) => (

@@ -21,14 +21,14 @@ export default function Footer() {
                 target={label === "Email" ? undefined : "_blank"}
                 rel={label === "Email" ? undefined : "noopener noreferrer"}
                 aria-label={label}
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-slate-400 transition hover:border-[#57e6b1]/50 hover:text-white"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-slate-400 transition hover:border-[#8EA0FF]/50 hover:text-white"
               >
                 <Icon size={16} aria-hidden="true" />
               </a>
             </li>
           ))}
         </ul>
-        <p className="font-mono text-xs uppercase tracking-[0.14em]">Built with Next.js · Hosted on Vercel</p>
+        <p className="text-sm">Built with Next.js, hosted on Vercel</p>
       </div>
     </footer>
   );

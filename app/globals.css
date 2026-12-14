@@ -2,15 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Palette
+  ink      #0E1430  page background (deep blue)
+  panel    #151C3F  raised surfaces
+  paper    #E9ECFA  main text
+  signal   #8EA0FF  the fitted line: primary actions, links, focus
+  band     #F4B860  the confidence band: results and numbers
+*/
 :root {
-  --ink: #eef3ff;
-  --muted: #98a6bd;
-  --surface: #111827;
-  --surface-strong: #172033;
-  --line: rgba(148, 163, 184, 0.16);
-  --accent: #57e6b1;
-  --accent-2: #73b7ff;
-  --background: #070b12;
+  --ink: #0e1430;
+  --panel: #151c3f;
+  --paper: #e9ecfa;
+  --line: rgba(164, 178, 255, 0.14);
+  --signal: #8ea0ff;
+  --band: #f4b860;
 }
 
 * {
@@ -20,35 +26,35 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  background: var(--ink);
 }
 
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 12% 12%, rgba(87, 230, 177, 0.09), transparent 27rem),
-    radial-gradient(circle at 88% 28%, rgba(115, 183, 255, 0.08), transparent 30rem),
-    var(--background);
-  color: var(--ink);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+    radial-gradient(60rem 40rem at 85% -10%, rgba(142, 160, 255, 0.14), transparent 70%),
+    radial-gradient(50rem 30rem at -10% 40%, rgba(244, 184, 96, 0.05), transparent 70%),
+    var(--ink);
+  color: var(--paper);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-feature-settings: "tnum" 0;
 }
 
+/* graph-paper dots, fading out down the page */
 body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
   content: "";
   pointer-events: none;
-  opacity: 0.22;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(to bottom, black, transparent 78%);
+  background-image: radial-gradient(rgba(164, 178, 255, 0.16) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
 }
 
 ::selection {
-  color: #04110c;
-  background: var(--accent);
+  color: var(--ink);
+  background: var(--band);
 }
 
 a,
@@ -60,7 +66,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--signal);
   outline-offset: 4px;
 }
 
@@ -69,44 +75,63 @@ section {
 }
 
 .section-shell {
-  width: min(1180px, calc(100% - 2rem));
+  width: min(1200px, calc(100% - 2.5rem));
   margin-inline: auto;
 }
 
+/* short descriptor above a section title */
 .eyebrow {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--band);
 }
 
 .section-title {
-  margin-top: 0.75rem;
-  font-size: clamp(2rem, 5vw, 4.25rem);
-  font-weight: 650;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
+  margin-top: 0.6rem;
+  font-family: "Bricolage Grotesque Variable", "IBM Plex Sans", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
 .glass-card {
   border: 1px solid var(--line);
-  background: linear-gradient(145deg, rgba(23, 32, 51, 0.88), rgba(10, 15, 25, 0.88));
-  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(14px);
+  background: var(--panel);
 }
 
 .accent-text {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--signal);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* one orchestrated load sequence for the hero */
+.rise {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .rise {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 
   *,

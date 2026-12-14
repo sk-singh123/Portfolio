@@ -1,6 +1,9 @@
 import "./globals.css";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
 import { personalInfo } from "../data/mock";
 
 const description =
@@ -50,15 +53,12 @@ const personJsonLd = {
   alumniOf: ["IIT Ropar", "IIM Amritsar", "IIT (ISM) Dhanbad", "University of Calcutta"],
 };
 
-// Fonts are self-hosted from the `geist` package (no Google Fonts call at build time)
-const geistSans = GeistSans;
-const geistMono = GeistMono;
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         {children}

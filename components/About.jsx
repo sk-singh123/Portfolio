@@ -24,8 +24,8 @@ export default function About() {
       <div className="section-shell">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
-            <p className="eyebrow">01 · Approach</p>
-            <h2 className="section-title max-w-md">Built for evidence—and the real world.</h2>
+            <p className="eyebrow">Approach</p>
+            <h2 className="font-display section-title max-w-md">Built for evidence—and the real world.</h2>
           </div>
 
           <div>
@@ -33,15 +33,15 @@ export default function About() {
               I work at the intersection of applied AI, statistical research, and business decision-making. My work spans peer-reviewed research, forecasting at ISRO, enterprise AI tooling, and quantitative finance systems.
             </p>
 
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
+            <ul className="mt-12 divide-y divide-white/10 border-y border-white/10">
               {principles.map(({ icon: Icon, title, text }) => (
-                <article key={title} className="glass-card rounded-2xl p-6">
-                  <Icon className="text-[#57e6b1]" size={24} aria-hidden="true" />
-                  <h3 className="mt-8 text-lg font-semibold text-white">{title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-400">{text}</p>
-                </article>
+                <li key={title} className="grid gap-2 py-6 sm:grid-cols-[2.5rem_14rem_1fr] sm:items-baseline sm:gap-6">
+                  <Icon className="text-[#8EA0FF]" size={22} aria-hidden="true" />
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-white">{title}</h3>
+                  <p className="text-base leading-7 text-slate-400">{text}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>

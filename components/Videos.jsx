@@ -63,10 +63,10 @@ function Stage({ item }) {
       ) : (
         <Image src={item.thumb} alt="" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" />
       )}
-      <span className="absolute inset-0 bg-gradient-to-t from-[#070b12]/80 via-transparent to-transparent" />
+      <span className="absolute inset-0 bg-gradient-to-t from-[#0E1430]/80 via-transparent to-transparent" />
       <span
         className={`absolute left-1/2 top-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full shadow-[0_0_0_12px_rgba(255,255,255,0.08)] transition group-hover:scale-110 ${
-          item.kind === "youtube" ? "bg-[#ff0033] text-white" : "bg-[#57e6b1] text-[#04110c]"
+          item.kind === "youtube" ? "bg-[#ff0033] text-white" : "bg-[#8EA0FF] text-[#0E1430]"
         }`}
       >
         <Play size={30} fill="currentColor" aria-hidden="true" />
@@ -84,8 +84,8 @@ export default function Videos() {
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">03 · Videos</p>
-            <h2 className="section-title max-w-3xl">Explained on camera.</h2>
+            <p className="eyebrow">Videos</p>
+            <h2 className="font-display section-title max-w-3xl">Explained on camera.</h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400">
               Project walkthroughs, plus <span className="text-white">{youtube.channelName}</span>, my YouTube channel where I break down new AI research papers in simple Hinglish.
             </p>
@@ -106,7 +106,7 @@ export default function Videos() {
               <Stage key={current.key} item={current} />
             </div>
             <div className="p-6 md:p-8">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#57e6b1]">{current.label}</p>
+              <p className="text-sm font-medium text-[#8EA0FF]">{current.label}</p>
               <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.02em] text-white md:text-2xl">{current.title}</h3>
               <p className="mt-3 text-sm leading-6 text-slate-400">{current.description}</p>
               {current.kind === "youtube" ? (
@@ -114,14 +114,14 @@ export default function Videos() {
                   href={`https://www.youtube.com/watch?v=${current.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#57e6b1]"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#8EA0FF]"
                 >
                   Watch on YouTube <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               ) : (
                 <a
                   href={`#project-${current.slug}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#57e6b1]"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#8EA0FF]"
                 >
                   Read the case study <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
@@ -138,7 +138,7 @@ export default function Videos() {
                   aria-current={i === active}
                   className={`flex w-full items-center gap-4 rounded-2xl border p-3 text-left transition ${
                     i === active
-                      ? "border-[#57e6b1]/50 bg-[#57e6b1]/[0.07]"
+                      ? "border-[#8EA0FF]/50 bg-[#8EA0FF]/[0.07]"
                       : "border-white/10 bg-white/[0.02] hover:border-white/25"
                   }`}
                 >
