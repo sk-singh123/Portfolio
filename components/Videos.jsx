@@ -80,7 +80,7 @@ export default function Videos() {
   const current = playlist[active];
 
   return (
-    <section id="videos" className="py-24 md:py-32">
+    <section id="videos" className="py-28 md:py-44">
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>

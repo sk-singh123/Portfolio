@@ -10,10 +10,12 @@ import Footer from "@/components/Footer";
 import Research from "@/components/Research";
 import Achievements from "@/components/Achievements";
 import Videos from "@/components/Videos";
+import Stage from "@/components/Stage";
 
 export default function Home() {
   return (
     <main className="relative">
+      <Stage />
       <Navbar />
       <Hero />
       <About />

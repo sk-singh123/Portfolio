@@ -12,7 +12,7 @@ export default function Projects() {
   const visibleMore = filter === "all" ? moreProjects : moreProjects.filter((p) => p.tags.includes(filter));
 
   return (
-    <section id="projects" className="border-y border-white/10 py-24 md:py-32">
+    <section id="projects" className="py-28 md:py-44">
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>

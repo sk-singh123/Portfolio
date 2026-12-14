@@ -1,104 +1,52 @@
-"use client";
-
-import Image from "next/image";
-import { ArrowDown, FileDown, Github, Linkedin, Mail, Youtube } from "lucide-react";
-import SignalChart from "./SignalChart";
+import { ArrowDown, FileDown, Mouse } from "lucide-react";
 import { personalInfo } from "../data/mock";
-
-const socials = [
-  [personalInfo.linkedin, "LinkedIn", Linkedin],
-  [personalInfo.github, "GitHub", Github],
-  [personalInfo.youtube, "YouTube", Youtube],
-  [`mailto:${personalInfo.email}`, "Email", Mail],
-];
 
 export default function Hero() {
   return (
-    <section id="home" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-28">
-      <div className="section-shell grid items-end gap-12 lg:grid-cols-[1.3fr_0.7fr]">
-        <div>
-          <p className="rise text-lg text-slate-300" style={{ "--d": "0ms" }}>
+    <section id="home" className="relative flex min-h-[100svh] flex-col justify-end pb-10 pt-28 md:pb-14">
+      {/* soft haze behind the text so it stays readable over the scene */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(214,220,233,0.95)_0%,rgba(214,220,233,0.7)_45%,transparent_80%)] lg:bg-[linear-gradient(to_right,rgba(214,220,233,0.94)_0%,rgba(214,220,233,0.78)_38%,transparent_62%)]"
+        aria-hidden="true"
+      />
+      <div className="section-shell relative flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+        <div className="max-w-3xl text-[#0E1430]">
+          <p className="rise text-base font-medium text-[#0E1430]/70" style={{ "--d": "0ms" }}>
             Data scientist and ML engineer, IIT Ropar and IIM Amritsar
           </p>
-
           <h1
-            className="rise font-display mt-5 max-w-4xl text-[clamp(2.9rem,6.4vw,5.4rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-white"
+            className="rise font-display mt-4 text-[clamp(2.5rem,5.6vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
             style={{ "--d": "120ms" }}
           >
-            I find out whether the pattern is real.
+            {personalInfo.name}.
+            <span className="block text-[#0E1430]/55">I find out whether the pattern is real.</span>
           </h1>
-
-          <p className="rise mt-6 max-w-2xl text-lg leading-8 text-slate-300" style={{ "--d": "260ms" }}>
+          <p className="rise mt-6 max-w-xl text-lg leading-8 text-[#0E1430]/80" style={{ "--d": "260ms" }}>
             I build forecasting models, recommenders and AI agents, and test each one against an honest baseline before I
             trust it, from ocean forecasts at ISRO to portfolio risk.
           </p>
-
           <div className="rise mt-8 flex flex-wrap gap-3" style={{ "--d": "380ms" }}>
             <a
               href="#projects"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#8EA0FF] px-6 py-3.5 text-sm font-semibold text-[#0E1430] transition hover:bg-[#A8B6FF]"
+              className="font-display inline-flex items-center gap-2.5 rounded-full bg-[#0E1430] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#1d2550]"
             >
-              See my projects <ArrowDown size={17} aria-hidden="true" />
+              See my work <ArrowDown size={17} aria-hidden="true" />
             </a>
             <a
               href={personalInfo.resume}
               download="Shubham_Kumar_Singh_Resume.pdf"
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-[#F4B860]/70 hover:text-[#F4B860]"
+              className="font-display inline-flex items-center gap-2.5 rounded-full border border-[#0E1430]/25 bg-white/40 px-6 py-3.5 text-sm font-semibold text-[#0E1430] backdrop-blur transition hover:bg-white/70"
             >
               Download resume <FileDown size={17} aria-hidden="true" />
             </a>
           </div>
         </div>
 
-        <aside className="rise mx-auto w-full max-w-[13rem] sm:max-w-[16.5rem] lg:mr-0" style={{ "--d": "200ms" }} aria-label="Photo and profiles">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#151C3F]">
-            <Image
-              src="/shubham1.png"
-              alt="Shubham Kumar Singh"
-              fill
-              priority
-              sizes="(max-width: 1024px) 80vw, 20rem"
-              className="object-cover object-top"
-            />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0E1430] to-transparent" />
-          </div>
-          <ul className="mt-3 grid grid-cols-4 gap-2">
-            {socials.map(([href, label, Icon]) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target={label === "Email" ? undefined : "_blank"}
-                  rel={label === "Email" ? undefined : "noopener noreferrer"}
-                  aria-label={label}
-                  title={label}
-                  className="grid h-11 place-items-center rounded-xl border border-white/10 text-slate-300 transition hover:border-[#8EA0FF]/60 hover:bg-[#8EA0FF]/10 hover:text-white"
-                >
-                  <Icon size={18} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
+        <p className="rise hidden items-center gap-3 text-sm font-medium text-[#0E1430]/70 lg:flex" style={{ "--d": "600ms" }}>
+          <Mouse size={18} aria-hidden="true" className="animate-bounce" />
+          Scroll to walk through my work
+        </p>
       </div>
-
-      <figure className="mt-10 flex flex-1 flex-col">
-        <div className="relative min-h-[200px] flex-1 border-y border-white/10 bg-[#0B1029]/60">
-          <div className="absolute inset-0">
-          <SignalChart />
-          </div>
-        </div>
-        <figcaption className="section-shell flex flex-col gap-3 py-4 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
-          <span>
-            Live: noisy data, the pattern underneath, and how sure we can be about it. Hover to inspect a point.
-          </span>
-          <span className="flex flex-wrap gap-x-5 gap-y-1 text-slate-400" aria-hidden="true">
-            <span className="inline-flex items-center gap-2"><i className="h-1.5 w-1.5 rounded-full bg-[#CDD4F5]/70" />Observed</span>
-            <span className="inline-flex items-center gap-2"><i className="h-0.5 w-4 rounded bg-[#8EA0FF]" />Fitted signal</span>
-            <span className="inline-flex items-center gap-2"><i className="h-2.5 w-4 rounded-sm border border-dashed border-[#F4B860]/60 bg-[#F4B860]/10" />95% band</span>
-            <span className="inline-flex items-center gap-2"><i className="h-2 w-2 rounded-full bg-[#F4B860]" />Project result</span>
-          </span>
-        </figcaption>
-      </figure>
     </section>
   );
 }

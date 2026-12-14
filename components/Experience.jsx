@@ -3,7 +3,7 @@ import { experience } from "../data/mock";
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 md:py-32">
+    <section id="experience" className="py-28 md:py-44">
       <div className="section-shell grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
         <div>
           <p className="eyebrow">Experience</p>

@@ -3,7 +3,7 @@ import { education } from "../data/mock";
 
 export default function Education() {
   return (
-    <section id="education" className="border-y border-white/10 py-24 md:py-32">
+    <section id="education" className="py-28 md:py-44">
       <div className="section-shell">
         <p className="eyebrow">Education</p>
         <div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">

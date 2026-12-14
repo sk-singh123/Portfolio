@@ -3,7 +3,7 @@ import { personalInfo } from "../data/mock";
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 md:py-36">
+    <section id="contact" className="py-28 md:py-44">
       <div className="section-shell">
         <div className="glass-card relative overflow-hidden rounded-[2rem] p-7 md:p-14 lg:p-20">
           <p className="eyebrow">Contact</p>

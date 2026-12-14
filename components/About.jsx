@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BrainCircuit, ChartNoAxesCombined, CloudCog } from "lucide-react";
 
 const principles = [
@@ -20,25 +21,33 @@ const principles = [
 
 export default function About() {
   return (
-    <section id="about" className="border-y border-white/10 py-24 md:py-32">
+    <section id="about" className="py-28 md:py-44">
       <div className="section-shell">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div>
-            <p className="eyebrow">Approach</p>
-            <h2 className="font-display section-title max-w-md">Built for evidence—and the real world.</h2>
+        <div className="glass-card grid gap-10 rounded-[2rem] p-6 md:p-10 lg:grid-cols-[0.62fr_1.38fr] lg:gap-14">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-[1.5rem] border border-white/10 lg:mx-0 lg:max-w-none">
+            <Image src="/shubham1.png" alt="Shubham Kumar Singh" fill sizes="(max-width: 1024px) 20rem, 26rem" className="object-cover object-top" />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0E1430] via-[#0E1430]/60 to-transparent p-5 pt-20">
+              <p className="font-display text-lg font-semibold text-white">Shubham Kumar Singh</p>
+              <p className="text-sm text-slate-300">Data scientist, India</p>
+            </div>
           </div>
 
-          <div>
-            <p className="max-w-3xl text-xl leading-9 text-slate-300 md:text-2xl md:leading-10">
-              I work at the intersection of applied AI, statistical research, and business decision-making. My work spans peer-reviewed research, forecasting at ISRO, enterprise AI tooling, and quantitative finance systems.
+          <div className="flex flex-col justify-center">
+            <p className="eyebrow">About</p>
+            <h2 className="font-display section-title max-w-xl">A mathematician who ships working systems.</h2>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+              Maths at the University of Calcutta, then IIT (ISM) Dhanbad, now data science and management at IIT Ropar and
+              IIM Amritsar. I like noisy data and finding out whether a pattern in it is real: ocean forecasting at ISRO,
+              portfolio backtests with significance tests, and an AI assistant that answers accounting questions from live
+              TallyPrime data.
             </p>
 
-            <ul className="mt-12 divide-y divide-white/10 border-y border-white/10">
+            <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
               {principles.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="grid gap-2 py-6 sm:grid-cols-[2.5rem_14rem_1fr] sm:items-baseline sm:gap-6">
-                  <Icon className="text-[#8EA0FF]" size={22} aria-hidden="true" />
-                  <h3 className="font-display text-xl font-semibold tracking-tight text-white">{title}</h3>
-                  <p className="text-base leading-7 text-slate-400">{text}</p>
+                <li key={title} className="grid gap-2 py-5 sm:grid-cols-[2rem_12rem_1fr] sm:items-baseline sm:gap-5">
+                  <Icon className="text-[#8EA0FF]" size={20} aria-hidden="true" />
+                  <h3 className="font-display text-base font-semibold tracking-tight text-white">{title}</h3>
+                  <p className="text-sm leading-6 text-slate-400">{text}</p>
                 </li>
               ))}
             </ul>

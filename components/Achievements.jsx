@@ -3,7 +3,7 @@ import { achievements, certifications } from "../data/mock";
 
 export default function Achievements() {
   return (
-    <section id="achievements" className="border-y border-white/10 py-24 md:py-32">
+    <section id="achievements" className="py-28 md:py-44">
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
